@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz - Mini Kanban e Arrastar Cards</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e2f;
+            color: #f0f0f0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #2b2b3d;
+            padding: 30px;
+            width: 560px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.5);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #8b85ff;
+        }
+
+        .subtitulo {
+            font-size: 0.95rem;
+            color: #cccccc;
+            margin-bottom: 25px;
+        }
+
+        .pergunta {
+            text-align: left;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-left: 3px solid #8b85ff;
+            background-color: #242436;
+            border-radius: 5px;
+        }
+
+        .pergunta p {
+            font-weight: bold;
+        }
+
+        code {
+            color: #8b85ff;
+            background-color: #1e1e2f;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #8b85ff;
+            color: #1e1e2f;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #6d63ff;
+            transform: translateY(-2px);
+        }
+
+        #resultado {
+            font-weight: bold;
+            margin-top: 20px;
+            color: #8b85ff;
+        }
+
+        #linkRespostas {
+            margin-top: 15px;
+            word-break: break-all;
+        }
+
+        #linkRespostas a {
+            color: #8b85ff;
+            font-weight: bold;
+        }
+
+        .correto {
+            color: #00ff7f;
+            font-weight: bold;
+        }
+
+        .errado {
+            color: #ff4040;
+            font-weight: bold;
+        }
+
+        .neutro {
+            color: #ffd166;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Quiz - Mini Kanban</h1>
+
+        <p class="subtitulo">
+            Responda às perguntas sobre HTML, CSS e JavaScript usados para criar e arrastar cards.
+        </p>
+
+        <form id="quizForm">
+
+            <div class="pergunta" id="q1box">
+                <p>1) No HTML, qual é a função do campo <code>input</code> com id <code>taskInput</code>?</p>
+
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    Mostrar o título principal da página
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    Guardar o texto digitado pelo usuário para criar uma tarefa
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    Criar automaticamente duas colunas
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q1" value="d">
+                    Apagar todos os cards da tela
+                </label>
+            </div>
+
+            <div class="pergunta" id="q2box">
+                <p>2) O que acontece quando o botão com <code>onclick="criarCard()"</code> é clicado?</p>
+
+                <label>
+                    <input type="radio" name="q2" value="a">
+                    A página muda de cor
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q2" value="b">
+                    O navegador fecha automaticamente
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q2" value="c">
+                    A função <code>criarCard()</code> é executada
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q2" value="d">
+                    O CSS é removido da página
+                </label>
+            </div>
+
+            <div class="pergunta" id="q3box">
+                <p>3) No JavaScript, para que serve esta linha?</p>
+                <p><code>const input = document.getElementById("taskInput");</code></p>
+
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    Para selecionar o campo de texto pelo id
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    Para criar uma nova imagem
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    Para mudar o título da página
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q3" value="d">
+                    Para remover a coluna Feito
+                </label>
+            </div>
+
+            <div class="pergunta" id="q4box">
+                <p>4) O que o método <code>trim()</code> faz em <code>input.value.trim()</code>?</p>
+
+                <label>
+                    <input type="radio" name="q4" value="a">
+                    Aumenta o tamanho do texto
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q4" value="b">
+                    Troca a cor da tarefa
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q4" value="c">
+                    Cria um botão novo
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q4" value="d">
+                    Remove espaços extras no começo e no fim do texto
+                </label>
+            </div>
+
+            <div class="pergunta" id="q5box">
+                <p>5) Para que serve este trecho?</p>
+                <p><code>if (texto === "") { alert("Digite uma tarefa primeiro."); return; }</code></p>
+
+                <label>
+                    <input type="radio" name="q5" value="a">
+                    Para impedir que o usuário crie um card vazio
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q5" value="b">
+                    Para deixar o card maior
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q5" value="c">
+                    Para trocar o fundo da página
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q5" value="d">
+                    Para criar a coluna Feito
+                </label>
+            </div>
+
+            <div class="pergunta" id="q6box">
+                <p>6) O que esta linha cria?</p>
+                <p><code>const card = document.createElement("div");</code></p>
+
+                <label>
+                    <input type="radio" name="q6" value="a">
+                    Uma tag <code>h1</code>
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q6" value="b">
+                    Um novo elemento <code>div</code> para ser usado como card
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q6" value="c">
+                    Um arquivo CSS
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q6" value="d">
+                    Uma nova página HTML
+                </label>
+            </div>
+
+            <div class="pergunta" id="q7box">
+                <p>7) Qual é a função de <code>card.className = "task";</code>?</p>
+
+                <label>
+                    <input type="radio" name="q7" value="a">
+                    Apagar o card
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q7" value="b">
+                    Enviar o card para a internet
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q7" value="c">
+                    Aplicar a classe CSS <code>task</code> ao card
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q7" value="d">
+                    Transformar o card em botão
+                </label>
+            </div>
+
+            <div class="pergunta" id="q8box">
+                <p>8) O que significa <code>card.draggable = true;</code>?</p>
+
+                <label>
+                    <input type="radio" name="q8" value="a">
+                    O card será escondido
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q8" value="b">
+                    O card ficará sem texto
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q8" value="c">
+                    O card será apagado após ser criado
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q8" value="d">
+                    O card poderá ser arrastado pelo usuário
+                </label>
+            </div>
+
+            <div class="pergunta" id="q9box">
+                <p>9) Para que serve esta linha?</p>
+                <p><code>todo.appendChild(card);</code></p>
+
+                <label>
+                    <input type="radio" name="q9" value="a">
+                    Para colocar o card dentro da coluna A Fazer
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q9" value="b">
+                    Para mudar o texto do botão
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q9" value="c">
+                    Para apagar o input
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q9" value="d">
+                    Para criar uma sombra no CSS
+                </label>
+            </div>
+
+            <div class="pergunta" id="q10box">
+                <p>10) No CSS, o que o seletor <code>.task:hover</code> faz?</p>
+
+                <label>
+                    <input type="radio" name="q10" value="a">
+                    Remove todos os cards
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q10" value="b">
+                    Aplica um efeito quando o mouse passa sobre o card
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q10" value="c">
+                    Cria uma nova coluna automaticamente
+                </label><br>
+
+                <label>
+                    <input type="radio" name="q10" value="d">
+                    Impede que o card seja arrastado
+                </label>
+            </div>
+
+            <button type="button" onclick="corrigir()">Enviar Respostas</button>
+
+        </form>
+
+        <p id="resultado"></p>
+
+        <p id="linkRespostas"></p>
+
+    </div>
+
+    <script>
+        function corrigir() {
+            const respostasCorretas = {
+                q1: "b",
+                q2: "c",
+                q3: "a",
+                q4: "d",
+                q5: "a",
+                q6: "b",
+                q7: "c",
+                q8: "d",
+                q9: "a",
+                q10: "b"
+            };
+
+            let pontos = 0;
+            const total = Object.keys(respostasCorretas).length;
+            const form = document.getElementById("quizForm");
+
+            let params = [];
+
+            for (const q in respostasCorretas) {
+                const box = document.getElementById(q + "box");
+
+                const antigo = box.querySelector(".feedback");
+                if (antigo) antigo.remove();
+
+                const marcado = form.querySelector(`input[name="${q}"]:checked`);
+
+                const respostaAluno = marcado ? marcado.value : "nao_respondeu";
+
+                const acertou = respostaAluno === respostasCorretas[q];
+
+                if (acertou) {
+                    pontos++;
+                }
+
+                params.push(`${q}=${respostaAluno}`);
+                params.push(`${q}_status=${acertou ? "correto" : "errado"}`);
+
+                const feedback = document.createElement("p");
+                feedback.classList.add("feedback");
+
+                if (respostaAluno === "nao_respondeu") {
+                    feedback.textContent = "⚠️ Você não marcou nenhuma alternativa.";
+                    feedback.classList.add("neutro");
+                } else if (acertou) {
+                    feedback.textContent = "✅ Correto!";
+                    feedback.classList.add("correto");
+                } else {
+                    let respostaCorretaTexto = "";
+
+                    const inputs = box.querySelectorAll("label input");
+
+                    inputs.forEach(input => {
+                        if (input.value === respostasCorretas[q]) {
+                            respostaCorretaTexto = input.parentNode.textContent.trim();
+                        }
+                    });
+
+                    feedback.textContent = `❌ Errado. A resposta correta é: ${respostaCorretaTexto}`;
+                    feedback.classList.add("errado");
+                }
+
+                box.appendChild(feedback);
+            }
+
+            document.getElementById("resultado").textContent =
+                `Você acertou ${pontos} de ${total} questões.`;
+
+            params.push(`pontos=${pontos}`);
+            params.push(`total=${total}`);
+
+            const urlBase = window.location.origin + window.location.pathname;
+            const link = urlBase + "?" + params.join("&");
+
+            document.getElementById("linkRespostas").innerHTML =
+                `🔗 Link com respostas e status:<br><a href="${link}" target="_blank">${link}</a>`;
+        }
+    </script>
+
+</body>
+
+</html>
